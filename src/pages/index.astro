@@ -1,23 +1,14 @@
 ---
-import type { ImageMetadata } from 'astro';
 import { Image } from 'astro:assets';
 import Base from '../layouts/Base.astro';
 import Contours from '../components/Contours.astro';
 import Footer from '../components/Footer.astro';
 import Nav from '../components/Nav.astro';
 import EntryList from '../components/EntryList.astro';
-import ProjectIcon from '../components/ProjectIcon.astro';
+import ProjectCard from '../components/ProjectCard.astro';
 import heroPhoto from '../assets/hero-road.jpg';
-import nornisArt from '../assets/nornis.jpg';
-import bibliotaphShot from '../assets/bibliotaph.png';
-import misevaPhoto from '../assets/miseva.webp';
-import { featured, inProgress, type Featured } from '../data/site';
+import { projects } from '../data/site';
 import { getArticles, getTools } from '../lib/content';
-
-const cards: (Featured & { image: ImageMetadata; alt: string; at: string; zoom?: boolean })[] = [
-  { ...featured.nornis, image: nornisArt, alt: 'Painting of a lighthouse on a cliff at sunset', at: '88% 50%' },
-  { ...featured.bibliotaph, image: bibliotaphShot, alt: 'Bibliotaph’s library, a grid of illustrated book covers', at: '24% 78%', zoom: true },
-];
 ---
 <Base title="MunkyC · Dave’s software projects" description="Dave is a software engineering manager in Seattle who builds Nornis, Bibliotaph and other projects, and writes about leading engineering teams.">
   <header class="hero">
@@ -31,48 +22,7 @@ const cards: (Featured & { image: ImageMetadata; alt: string; at: string; zoom?:
 
   <main>
     <section id="projects" aria-label="Projects">
-      <div class="featured">
-        {cards.map((c) => (
-          <article class="card">
-            <div class:list={['picture', { zoom: c.zoom }]}><Image src={c.image} alt={c.alt} widths={[480, 800, 1400]} sizes={c.zoom ? '1400px' : '(max-width: 900px) 92vw, 720px'} quality={80} loading="eager" style={`object-position:${c.at}`} /></div>
-            <div class="words">
-              <h2>{c.name}</h2>
-              <p class="tag">{c.tagline}</p>
-              <p>{c.description}</p>
-              <p class="links">{c.links.map((l) => <a href={l.href} aria-label={l.label === 'Source' ? `${c.name} source` : undefined}>{l.label}</a>)}</p>
-            </div>
-          </article>
-        ))}
-      </div>
-
-      <h2 class="title">In progress</h2>
-      <div class="progress">
-        <article class="card aster">
-          <Contours />
-          <svg class="star" viewBox="0 0 100 100" aria-hidden="true">{[0, 60, 120, 180, 240, 300].map((a) => <polygon points="47.8,7 52.2,7 50,32" transform={`rotate(${a} 50 50)`} />)}<circle cx="50" cy="50" r="4.4" /></svg>
-          <h3>Aster</h3>
-          <p>A quiet, private dashboard for the car you own. It gathers what a connected car reports, shows what it means, and only ever reads.</p>
-        </article>
-        <article class="card miseva">
-          <div class="picture"><Image src={misevaPhoto} alt="Pasta being finished with herbs on a sunlit kitchen table" widths={[480, 800, 1200]} sizes="(max-width: 900px) 92vw, 460px" quality={80} style="object-position:78% 60%" /></div>
-          <div>
-            <h3>Miséva</h3>
-            <p>Good company in the kitchen. Keep the recipes you love, bring a whole meal together, and get a nudge at the right moment so every dish is ready at once.</p>
-          </div>
-        </article>
-        <div class="card grid">
-          {inProgress.map((p) => (
-            <article>
-              <ProjectIcon icon={p.icon} />
-              <div>
-                <h3>{p.name}</h3>
-                <p>{p.description}</p>
-                {p.links.length > 0 && <p class="links">{p.links.map((l) => <a href={l.href} aria-label={`${p.name} source`}>{l.label}</a>)}</p>}
-              </div>
-            </article>
-          ))}
-        </div>
-      </div>
+      <div class="projects">{projects.map((project) => <ProjectCard project={project} />)}</div>
     </section>
 
     <div class="reading">
