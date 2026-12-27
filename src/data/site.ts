@@ -45,6 +45,7 @@ export const projects: Project[] = [
     tagline: 'Good company in the kitchen',
     description:
       'Keep the recipes you love, bring a whole meal together, and get a nudge at the right moment so every dish is ready at once.',
+    app: 'https://miseva.munkyc.dev',
     art: { image: 'miseva.webp', alt: 'Pasta being finished with herbs on a sunlit kitchen table' },
   },
   {
