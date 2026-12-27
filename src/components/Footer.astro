@@ -2,4 +2,7 @@
 import { Image } from 'astro:assets';
 import logo from '../assets/logo.png';
 ---
-<footer><span class="mark"><Image src={logo} alt="" width={46} densities={[1, 2, 3]} quality={90} loading="eager" />MUNKYC</span><a href="https://github.com/munkycdev">GitHub</a></footer>
+<footer class="munkyc-bar">
+  <a href="/"><Image src={logo} alt="" width={34} densities={[1, 2, 3]} quality={90} /><b>MUNKYC</b></a>
+  <a href="https://github.com/munkycdev">GitHub</a>
+</footer>

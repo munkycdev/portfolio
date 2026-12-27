@@ -17,10 +17,9 @@ import { getArticles, getTools } from '../lib/content';
 const cards: (Featured & { image: ImageMetadata; alt: string; at: string; zoom?: boolean })[] = [
   { ...featured.nornis, image: nornisArt, alt: 'Painting of a lighthouse on a cliff at sunset', at: '88% 50%' },
   { ...featured.bibliotaph, image: bibliotaphShot, alt: 'Bibliotaph’s library, a grid of illustrated book covers', at: '24% 78%', zoom: true },
-  { ...featured.miseva, image: misevaPhoto, alt: 'Pasta being finished with herbs on a sunlit kitchen table', at: '78% 60%' },
 ];
 ---
-<Base title="MunkyC · Dave’s software projects" description="Dave is a software engineering manager in Seattle who builds Nornis, Bibliotaph, Miséva and other projects, and writes about leading engineering teams.">
+<Base title="MunkyC · Dave’s software projects" description="Dave is a software engineering manager in Seattle who builds Nornis, Bibliotaph and other projects, and writes about leading engineering teams.">
   <header class="hero">
     <Image class="photo" src={heroPhoto} alt="" widths={[800, 1400, 1920]} sizes="(max-width: 900px) 1300px, 100vw" quality={72} loading="eager" fetchpriority="high" />
     <Nav />
@@ -35,7 +34,7 @@ const cards: (Featured & { image: ImageMetadata; alt: string; at: string; zoom?:
       <div class="featured">
         {cards.map((c) => (
           <article class="card">
-            <div class:list={['picture', { zoom: c.zoom }]}><Image src={c.image} alt={c.alt} widths={[480, 800, 1400]} sizes={c.zoom ? '1000px' : '(max-width: 900px) 92vw, 600px'} quality={80} loading="eager" style={`object-position:${c.at}`} /></div>
+            <div class:list={['picture', { zoom: c.zoom }]}><Image src={c.image} alt={c.alt} widths={[480, 800, 1400]} sizes={c.zoom ? '1400px' : '(max-width: 900px) 92vw, 720px'} quality={80} loading="eager" style={`object-position:${c.at}`} /></div>
             <div class="words">
               <h2>{c.name}</h2>
               <p class="tag">{c.tagline}</p>
@@ -53,6 +52,13 @@ const cards: (Featured & { image: ImageMetadata; alt: string; at: string; zoom?:
           <svg class="star" viewBox="0 0 100 100" aria-hidden="true">{[0, 60, 120, 180, 240, 300].map((a) => <polygon points="47.8,7 52.2,7 50,32" transform={`rotate(${a} 50 50)`} />)}<circle cx="50" cy="50" r="4.4" /></svg>
           <h3>Aster</h3>
           <p>A quiet, private dashboard for the car you own. It gathers what a connected car reports, shows what it means, and only ever reads.</p>
+        </article>
+        <article class="card miseva">
+          <div class="picture"><Image src={misevaPhoto} alt="Pasta being finished with herbs on a sunlit kitchen table" widths={[480, 800, 1200]} sizes="(max-width: 900px) 92vw, 460px" quality={80} style="object-position:78% 60%" /></div>
+          <div>
+            <h3>Miséva</h3>
+            <p>Good company in the kitchen. Keep the recipes you love, bring a whole meal together, and get a nudge at the right moment so every dish is ready at once.</p>
+          </div>
         </article>
         <div class="card grid">
           {inProgress.map((p) => (
@@ -92,6 +98,6 @@ const cards: (Featured & { image: ImageMetadata; alt: string; at: string; zoom?:
       <p>I also write now and then about leading engineering teams: trust, clarity, and getting out of the way of good people.</p>
       <p><a href="/about/">More about me</a></p>
     </div>
-    <Footer />
   </section>
+  <Footer />
 </Base>

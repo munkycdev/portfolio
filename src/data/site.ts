@@ -9,7 +9,7 @@ export interface Featured {
   links: Link[];
 }
 
-export const featured: Record<'nornis' | 'bibliotaph' | 'miseva', Featured> = {
+export const featured: Record<'nornis' | 'bibliotaph', Featured> = {
   nornis: {
     name: 'Nornis',
     tagline: 'A memory for your D&D world',
@@ -29,13 +29,6 @@ export const featured: Record<'nornis' | 'bibliotaph' | 'miseva', Featured> = {
       { label: 'bibliotaph.online', href: 'https://bibliotaph.online' },
       { label: 'Source', href: 'https://github.com/munkycdev/bibliotaph' },
     ],
-  },
-  miseva: {
-    name: 'Miséva',
-    tagline: 'Good company in the kitchen',
-    description:
-      'Keep the recipes you love, bring a whole meal together, and get a nudge at the right moment so every dish is ready at once.',
-    links: [{ label: 'miseva.app', href: 'https://miseva.app' }],
   },
 };
 

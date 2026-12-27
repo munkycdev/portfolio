@@ -15,5 +15,5 @@ const { title, heading, description, type } = Astro.props;
     <div class="intro"><h1>{heading}</h1><slot name="intro" /></div>
   </header>
   <main class="page"><slot /></main>
-  <div class="base"><Footer /></div>
+  <Footer />
 </Base>
