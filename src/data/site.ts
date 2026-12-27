@@ -16,7 +16,7 @@ export const featured: Record<'nornis' | 'bibliotaph', Featured> = {
     description:
       'Give it session notes, handwritten pages and maps. It proposes the people, places and storylines it finds, and you decide what becomes canon.',
     links: [
-      { label: 'nornis.app', href: 'https://nornis.app' },
+      { label: 'nornis.munkyc.dev', href: 'https://nornis.munkyc.dev' },
       { label: 'Source', href: 'https://github.com/munkycdev/nornis' },
     ],
   },
@@ -26,7 +26,7 @@ export const featured: Record<'nornis' | 'bibliotaph', Featured> = {
     description:
       'A free app that catalogues your PDFs, maps and handouts where they are, then searches every page of every book.',
     links: [
-      { label: 'bibliotaph.online', href: 'https://bibliotaph.online' },
+      { label: 'bibliotaph.munkyc.dev', href: 'https://bibliotaph.munkyc.dev' },
       { label: 'Source', href: 'https://github.com/munkycdev/bibliotaph' },
     ],
   },

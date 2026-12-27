@@ -14,7 +14,7 @@
 }
 * { box-sizing: border-box; min-width: 0; }
 html { scroll-behavior: smooth; scroll-padding-top: 24px; -webkit-text-size-adjust: 100%; }
-body { margin: 0; background: var(--canvas); color: var(--ink); font: 16px/1.6 'Inter Variable', 'Segoe UI', system-ui, sans-serif; overflow-x: clip; }
+body { display: flex; flex-direction: column; min-height: 100dvh; margin: 0; background: var(--canvas); color: var(--ink); font: 16px/1.6 'Inter Variable', 'Segoe UI', system-ui, sans-serif; overflow-x: clip; }
 img, svg { display: block; max-width: 100%; }
 h1, h2, h3, p, ul { margin: 0; padding: 0; }
 ul { list-style: none; }
@@ -93,8 +93,9 @@ li a { padding: 15px 0; font-weight: 500; text-decoration-color: transparent; } 
 .prose table { display: block; overflow-x: auto; border-collapse: collapse; } .prose :is(th, td) { padding: 8px 14px 8px 0; border-bottom: 1px solid var(--rule); text-align: left; vertical-align: top; }
 .prose hr { margin-block: 2em; border: 0; border-top: 1px solid var(--rule); }
 
-/* The munkyc.dev bar: the same one the apps carry, lined up with this site's margins. */
-.munkyc-bar { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 64px; padding: 9px var(--side); border-top: 1px solid #353a37; background: #151716 url(../assets/munkyc-contours.svg) right center / auto 100% no-repeat; color: #f3f4f1; font-size: 14px; }
+/* The munkyc.dev bar: the same one the apps carry, lined up with this site's margins.
+   On a page shorter than the window it drops to the bottom edge. It isn't pinned. */
+.munkyc-bar { flex: none; margin-top: auto; display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 64px; padding: 9px var(--side); border-top: 1px solid #353a37; background: #151716 url(../assets/munkyc-contours.svg) right center / auto 100% no-repeat; color: #f3f4f1; font-size: 14px; }
 .munkyc-bar a { display: inline-flex; align-items: center; gap: 12px; min-height: 44px; text-decoration: underline transparent 2px; text-underline-offset: 5px; } .munkyc-bar a:hover { text-decoration-color: var(--gold); }
 .munkyc-bar img { width: 34px; height: 34px; border-radius: 50%; box-shadow: 0 0 0 1px #fdf8ec80; }
 .munkyc-bar b { font-size: 16px; font-weight: 300; letter-spacing: .2em; }
