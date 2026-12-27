@@ -26,7 +26,7 @@ export const featured: Record<'nornis' | 'bibliotaph', Featured> = {
     description:
       'A free app that catalogues your PDFs, maps and handouts where they are, then searches every page of every book.',
     links: [
-      { label: 'bibliotaph.online', href: 'https://bibliotaph.online' },
+      { label: 'bibliotaph.munkyc.dev', href: 'https://bibliotaph.munkyc.dev' },
       { label: 'Source', href: 'https://github.com/munkycdev/bibliotaph' },
     ],
   },
