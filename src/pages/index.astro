@@ -5,14 +5,14 @@ import Base from '../layouts/Base.astro';
 import Contours from '../components/Contours.astro';
 import Footer from '../components/Footer.astro';
 import Nav from '../components/Nav.astro';
-import WritingList from '../components/WritingList.astro';
+import EntryList from '../components/EntryList.astro';
 import ProjectIcon from '../components/ProjectIcon.astro';
 import heroPhoto from '../assets/hero-road.jpg';
 import nornisArt from '../assets/nornis.jpg';
 import bibliotaphShot from '../assets/bibliotaph.png';
 import misevaPhoto from '../assets/miseva.webp';
-import { featured, inProgress, tools, type Featured } from '../data/site';
-import { getWriting } from '../lib/articles';
+import { featured, inProgress, type Featured } from '../data/site';
+import { getArticles, getTools } from '../lib/content';
 
 const cards: (Featured & { image: ImageMetadata; alt: string; at: string; zoom?: boolean })[] = [
   { ...featured.nornis, image: nornisArt, alt: 'Painting of a lighthouse on a cliff at sunset', at: '88% 50%' },
@@ -72,12 +72,13 @@ const cards: (Featured & { image: ImageMetadata; alt: string; at: string; zoom?:
     <div class="reading">
       <section id="writing">
         <h2 class="title">Writing</h2>
-        <WritingList items={(await getWriting()).slice(0, 5)} />
+        <EntryList entries={(await getArticles()).slice(0, 5)} dates />
         <p class="links"><a href="/blog/">All writing</a></p>
       </section>
       <section id="tools">
         <h2 class="title">Tools for engineering leaders</h2>
-        <ul class="card">{tools.map((t) => <li><a href={t.href}>{t.title}</a></li>)}</ul>
+        <EntryList entries={await getTools()} />
+        <p class="links"><a href="/tools/">All tools</a></p>
       </section>
     </div>
   </main>
@@ -89,6 +90,7 @@ const cards: (Featured & { image: ImageMetadata; alt: string; at: string; zoom?:
       <p>I’m a software engineering manager at Arc’teryx. I grew up in the UK, just outside Oxford, and live in Seattle, though I’d happily trade it for Vancouver, BC.</p>
       <p>I love the outdoors, history, reading, D&amp;D, video games, fast cars and motorcycles. I travel to see how other people live, and I’ve studied seven languages. English is the only one that stuck.</p>
       <p>I also write now and then about leading engineering teams: trust, clarity, and getting out of the way of good people.</p>
+      <p><a href="/about/">More about me</a></p>
     </div>
     <Footer />
   </section>

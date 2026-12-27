@@ -1,6 +1,6 @@
 import rss from '@astrojs/rss';
 import type { APIContext } from 'astro';
-import { getArticles } from '../lib/articles';
+import { getArticles } from '../lib/content';
 
 export async function GET({ site }: APIContext) {
   // Drafts stay out of the feed even in local preview.

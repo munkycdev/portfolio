@@ -2,10 +2,10 @@
 import { Image } from 'astro:assets';
 import logo from '../assets/logo.png';
 
-// On the home page these jump to a section. Elsewhere they lead back to it.
+// On the home page these jump to a section. Elsewhere they lead to the full page.
 const home = Astro.url.pathname === '/' ? '' : '/';
 ---
 <nav aria-label="Main">
   <a class="mark" href="/"><Image src={logo} alt="" width={46} densities={[1, 2, 3]} quality={90} loading="eager" />MUNKYC</a>
-  <a href={`${home}#projects`}>Projects</a><a href={home ? '/blog/' : '#writing'}>Writing</a><a href={`${home}#tools`}>Tools</a><a href={`${home}#about`}>About</a>
+  <a href={`${home}#projects`}>Projects</a><a href={home ? '/blog/' : '#writing'}>Writing</a><a href={home ? '/tools/' : '#tools'}>Tools</a><a href={home ? '/about/' : '#about'}>About</a>
 </nav>

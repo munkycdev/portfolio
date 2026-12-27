@@ -67,21 +67,3 @@ export const inProgress: { name: string; icon: Icon; description: string; links:
     links: [],
   },
 ];
-
-// Until the posts are moved in, these point at the Bear Blog copies.
-const bear = 'https://munkycdev.bearblog.dev';
-
-export const posts = [
-  { title: 'Maintaining healthy distance', date: '2024-11-18', href: `${bear}/healthy-distance/` },
-  { title: 'Who’s it all for?', date: '2024-09-09', href: `${bear}/whos-it-for/` },
-  { title: 'Delivering and team commitments', date: '2024-07-24', href: `${bear}/delivering-and-team-commitments/` },
-  { title: 'Operational key results', date: '2023-08-02', href: `${bear}/operational-key-results/` },
-];
-
-export const tools = [
-  { title: 'Application health checklist', href: `${bear}/application-health-checklist/` },
-  { title: 'Engineering manager competency map', href: `${bear}/em-competency-map/` },
-  { title: 'Personal development framework', href: `${bear}/personal-development-framework/` },
-  { title: 'Personal development, an opinionated approach', href: `${bear}/pdf-opinionated-approach/` },
-  { title: 'Security champion brainstorm', href: `${bear}/security-champion-brainstorm/` },
-];
