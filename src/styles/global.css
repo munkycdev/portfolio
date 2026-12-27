@@ -70,11 +70,10 @@ li { display: flex; flex-wrap: wrap; justify-content: space-between; align-items
 li a { padding: 15px 0; font-weight: 500; text-decoration-color: transparent; } li a:hover { text-decoration-color: var(--gold); } time { font-size: 14px; }
 
 /* About */
-.about { position: relative; isolation: isolate; overflow: hidden; display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: 32px clamp(32px, 7vw, 110px); padding: clamp(64px, 8vw, 116px) var(--side) 24px; background: light-dark(var(--night), #0f1110); color: #f3f4f1; }
+.about { position: relative; isolation: isolate; overflow: hidden; display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: 32px clamp(32px, 7vw, 110px); padding: clamp(64px, 8vw, 116px) var(--side); background: light-dark(var(--night), #0f1110); color: #f3f4f1; }
 .about h2 { font-size: clamp(30px, 3.5vw, 46px); font-weight: 300; line-height: 1.18; letter-spacing: -.025em; text-wrap: balance; }
 .about h2::before { content: ''; display: block; width: 44px; height: 3px; margin-bottom: 26px; border-radius: 2px; background: var(--gold); }
 .about p { max-width: 60ch; color: #dcdfdb; font-size: 17px; } .about p + p { margin-top: 18px; }
-footer { grid-column: 1 / -1; display: flex; justify-content: space-between; align-items: center; margin-top: 48px; padding-top: 16px; border-top: 1px solid #353a37; } footer a { display: inline-flex; align-items: center; min-height: 44px; }
 
 /* Inner pages and articles */
 .hero.inner { min-height: 0; padding-bottom: 130px; } .inner .photo { object-position: 50% 50%; }
@@ -90,7 +89,12 @@ footer { grid-column: 1 / -1; display: flex; justify-content: space-between; ali
 .prose pre { overflow-x: auto; padding: 18px 20px; border-radius: 8px; font-size: 15px; line-height: 1.55; } .prose :not(pre) > code { padding: .1em .35em; border-radius: 4px; background: var(--canvas); font-size: .9em; }
 .prose table { display: block; overflow-x: auto; border-collapse: collapse; } .prose :is(th, td) { padding: 8px 14px 8px 0; border-bottom: 1px solid var(--rule); text-align: left; vertical-align: top; }
 .prose hr { margin-block: 2em; border: 0; border-top: 1px solid var(--rule); }
-.base { padding: 0 var(--side) 24px; background: light-dark(var(--night), #0f1110); color: #f3f4f1; } .base footer { margin-top: 0; padding-top: 24px; border-top: 0; }
+
+/* The munkyc.dev bar: the same one the apps carry, lined up with this site's margins. */
+.munkyc-bar { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 64px; padding: 9px var(--side); border-top: 1px solid #353a37; background: #151716 url(../assets/munkyc-contours.svg) right center / auto 100% no-repeat; color: #f3f4f1; font-size: 14px; }
+.munkyc-bar a { display: inline-flex; align-items: center; gap: 12px; min-height: 44px; text-decoration: underline transparent 2px; text-underline-offset: 5px; } .munkyc-bar a:hover { text-decoration-color: var(--gold); }
+.munkyc-bar img { width: 34px; height: 34px; border-radius: 50%; box-shadow: 0 0 0 1px #fdf8ec80; }
+.munkyc-bar b { font-size: 16px; font-weight: 300; letter-spacing: .2em; }
 
 @media (max-width: 900px) {
   .hero { min-height: 800px; } .photo { object-position: 66% 50%; } .hero::before { background: linear-gradient(#151716b3, #15171699 60%, #151716 97%); }
