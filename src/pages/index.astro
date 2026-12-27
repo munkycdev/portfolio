@@ -1,0 +1,96 @@
+---
+import { Image } from 'astro:assets';
+import Base from '../layouts/Base.astro';
+import Contours from '../components/Contours.astro';
+import ProjectIcon from '../components/ProjectIcon.astro';
+import heroPhoto from '../assets/hero-road.jpg';
+import logo from '../assets/logo.png';
+import nornisArt from '../assets/nornis.jpg';
+import bibliotaphShot from '../assets/bibliotaph.png';
+import misevaPhoto from '../assets/miseva.webp';
+import { featured, inProgress, posts, tools } from '../data/site';
+
+const day = new Intl.DateTimeFormat('en-US', { dateStyle: 'medium', timeZone: 'UTC' });
+const cards = [
+  { ...featured.nornis, image: nornisArt, alt: 'Painting of a lighthouse on a cliff at sunset', at: '88% 50%' },
+  { ...featured.bibliotaph, image: bibliotaphShot, alt: 'Bibliotaph’s library, a grid of illustrated book covers', at: '24% 78%', zoom: true },
+  { ...featured.miseva, image: misevaPhoto, alt: 'Pasta being finished with herbs on a sunlit kitchen table', at: '78% 60%' },
+];
+---
+<Base title="MunkyC · Dave’s software projects" description="Dave is a software engineering manager in Seattle who builds Nornis, Bibliotaph, Miséva and other projects, and writes about leading engineering teams.">
+  <header class="hero">
+    <Image class="photo" src={heroPhoto} alt="" widths={[800, 1400, 1920]} sizes="(max-width: 900px) 1300px, 100vw" quality={72} loading="eager" fetchpriority="high" />
+    <nav aria-label="Main">
+      <a class="mark" href="/"><Image src={logo} alt="" width={46} densities={[1, 2, 3]} quality={90} loading="eager" />MUNKYC</a>
+      <a href="#projects">Projects</a><a href="#writing">Writing</a><a href="#tools">Tools</a><a href="#about">About</a>
+    </nav>
+    <div class="intro">
+      <h1>Hi, I’m Dave.<br />I make software for things I love.</h1>
+      <p>By day I manage software engineers at Arc’teryx. The rest of the time I’m outside, in a book, at the D&amp;D table, or writing software to fix a problem I actually have.</p>
+    </div>
+  </header>
+
+  <main>
+    <section id="projects" aria-label="Projects">
+      <div class="featured">
+        {cards.map((c) => (
+          <article class="card">
+            <div class:list={['picture', { zoom: c.zoom }]}><Image src={c.image} alt={c.alt} widths={[480, 800, 1400]} sizes={c.zoom ? '1000px' : '(max-width: 900px) 92vw, 600px'} quality={80} loading="eager" style={`object-position:${c.at}`} /></div>
+            <div class="words">
+              <h2>{c.name}</h2>
+              <p class="tag">{c.tagline}</p>
+              <p>{c.description}</p>
+              <p class="links">{c.links.map((l) => <a href={l.href} aria-label={l.label === 'Source' ? `${c.name} source` : undefined}>{l.label}</a>)}</p>
+            </div>
+          </article>
+        ))}
+      </div>
+
+      <h2 class="title">In progress</h2>
+      <div class="progress">
+        <article class="card aster">
+          <Contours />
+          <svg class="star" viewBox="0 0 100 100" aria-hidden="true">{[0, 60, 120, 180, 240, 300].map((a) => <polygon points="47.8,7 52.2,7 50,32" transform={`rotate(${a} 50 50)`} />)}<circle cx="50" cy="50" r="4.4" /></svg>
+          <h3>Aster</h3>
+          <p>A quiet, private dashboard for the car you own. It gathers what a connected car reports, shows what it means, and only ever reads.</p>
+        </article>
+        <div class="card grid">
+          {inProgress.map((p) => (
+            <article>
+              <ProjectIcon icon={p.icon} />
+              <div>
+                <h3>{p.name}</h3>
+                <p>{p.description}</p>
+                {p.links.length > 0 && <p class="links">{p.links.map((l) => <a href={l.href} aria-label={`${p.name} source`}>{l.label}</a>)}</p>}
+              </div>
+            </article>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <div class="reading">
+      <section id="writing">
+        <h2 class="title">Writing</h2>
+        <ul class="card">
+          {posts.map((p) => <li><a href={p.href}>{p.title}</a><time datetime={p.date}>{day.format(new Date(p.date))}</time></li>)}
+        </ul>
+      </section>
+      <section id="tools">
+        <h2 class="title">Tools for engineering leaders</h2>
+        <ul class="card">{tools.map((t) => <li><a href={t.href}>{t.title}</a></li>)}</ul>
+      </section>
+    </div>
+  </main>
+
+  <section id="about" class="about">
+    <Contours />
+    <h2>I like writing software that solves real problems I have.</h2>
+    <div>
+      <p>I’m a software engineering manager at Arc’teryx. I grew up in the UK, just outside Oxford, and live in Seattle, though I’d happily trade it for Vancouver, BC.</p>
+      <p>I love the outdoors, history, reading, D&amp;D, video games, fast cars and motorcycles. I travel to see how other people live, and I’ve studied seven languages. English is the only one that stuck.</p>
+      <p>I also write now and then about leading engineering teams: trust, clarity, and getting out of the way of good people.</p>
+    </div>
+    <footer><span class="mark"><Image src={logo} alt="" width={46} densities={[1, 2, 3]} quality={90} loading="eager" />MUNKYC</span><a href="https://github.com/munkycdev">GitHub</a></footer>
+  </section>
+</Base>

@@ -1,0 +1,8 @@
+---
+// Map contour lines, as on Aster's dark card.
+const lines = Array.from({ length: 9 }, (_, i) => {
+  const o = i * 26;
+  return `M${-20 + o * 1.1} 420C${90 + o} ${350 - o * 0.2} ${120 + o} ${270 + o * 0.35} ${230 + o * 0.9} ${240 + o * 0.42}C${350 + o * 0.6} ${206 + o * 0.5} ${380 + o * 0.4} ${90 + o * 0.9} ${640} ${40 + o * 1.15}`;
+});
+---
+<svg class="contours" viewBox="0 0 600 400" preserveAspectRatio="xMaxYMax slice" aria-hidden="true">{lines.map((d) => <path d={d} />)}</svg>
