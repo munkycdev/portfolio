@@ -66,6 +66,7 @@ export const projects: Project[] = [
     name: 'Athenor',
     tagline: 'For people who make dice',
     description: 'Software that dice makers can run under their own brand.',
+    app: 'https://athenor.munkyc.dev',
     art: { icon: 'die' },
   },
   {
