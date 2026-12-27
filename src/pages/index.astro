@@ -1,17 +1,20 @@
 ---
+import type { ImageMetadata } from 'astro';
 import { Image } from 'astro:assets';
 import Base from '../layouts/Base.astro';
 import Contours from '../components/Contours.astro';
+import Footer from '../components/Footer.astro';
+import Nav from '../components/Nav.astro';
+import WritingList from '../components/WritingList.astro';
 import ProjectIcon from '../components/ProjectIcon.astro';
 import heroPhoto from '../assets/hero-road.jpg';
-import logo from '../assets/logo.png';
 import nornisArt from '../assets/nornis.jpg';
 import bibliotaphShot from '../assets/bibliotaph.png';
 import misevaPhoto from '../assets/miseva.webp';
-import { featured, inProgress, posts, tools } from '../data/site';
+import { featured, inProgress, tools, type Featured } from '../data/site';
+import { getWriting } from '../lib/articles';
 
-const day = new Intl.DateTimeFormat('en-US', { dateStyle: 'medium', timeZone: 'UTC' });
-const cards = [
+const cards: (Featured & { image: ImageMetadata; alt: string; at: string; zoom?: boolean })[] = [
   { ...featured.nornis, image: nornisArt, alt: 'Painting of a lighthouse on a cliff at sunset', at: '88% 50%' },
   { ...featured.bibliotaph, image: bibliotaphShot, alt: 'Bibliotaph’s library, a grid of illustrated book covers', at: '24% 78%', zoom: true },
   { ...featured.miseva, image: misevaPhoto, alt: 'Pasta being finished with herbs on a sunlit kitchen table', at: '78% 60%' },
@@ -20,10 +23,7 @@ const cards = [
 <Base title="MunkyC · Dave’s software projects" description="Dave is a software engineering manager in Seattle who builds Nornis, Bibliotaph, Miséva and other projects, and writes about leading engineering teams.">
   <header class="hero">
     <Image class="photo" src={heroPhoto} alt="" widths={[800, 1400, 1920]} sizes="(max-width: 900px) 1300px, 100vw" quality={72} loading="eager" fetchpriority="high" />
-    <nav aria-label="Main">
-      <a class="mark" href="/"><Image src={logo} alt="" width={46} densities={[1, 2, 3]} quality={90} loading="eager" />MUNKYC</a>
-      <a href="#projects">Projects</a><a href="#writing">Writing</a><a href="#tools">Tools</a><a href="#about">About</a>
-    </nav>
+    <Nav />
     <div class="intro">
       <h1>Hi, I’m Dave.<br />I make software for things I love.</h1>
       <p>By day I manage software engineers at Arc’teryx. The rest of the time I’m outside, in a book, at the D&amp;D table, or writing software to fix a problem I actually have.</p>
@@ -72,9 +72,8 @@ const cards = [
     <div class="reading">
       <section id="writing">
         <h2 class="title">Writing</h2>
-        <ul class="card">
-          {posts.map((p) => <li><a href={p.href}>{p.title}</a><time datetime={p.date}>{day.format(new Date(p.date))}</time></li>)}
-        </ul>
+        <WritingList items={(await getWriting()).slice(0, 5)} />
+        <p class="links"><a href="/blog/">All writing</a></p>
       </section>
       <section id="tools">
         <h2 class="title">Tools for engineering leaders</h2>
@@ -91,6 +90,6 @@ const cards = [
       <p>I love the outdoors, history, reading, D&amp;D, video games, fast cars and motorcycles. I travel to see how other people live, and I’ve studied seven languages. English is the only one that stuck.</p>
       <p>I also write now and then about leading engineering teams: trust, clarity, and getting out of the way of good people.</p>
     </div>
-    <footer><span class="mark"><Image src={logo} alt="" width={46} densities={[1, 2, 3]} quality={90} loading="eager" />MUNKYC</span><a href="https://github.com/munkycdev">GitHub</a></footer>
+    <Footer />
   </section>
 </Base>

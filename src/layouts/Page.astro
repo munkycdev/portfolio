@@ -1,0 +1,19 @@
+---
+import { Image } from 'astro:assets';
+import Base from './Base.astro';
+import Nav from '../components/Nav.astro';
+import Footer from '../components/Footer.astro';
+import photo from '../assets/hero-forest.jpg';
+
+interface Props { title: string; heading: string; description: string; type?: 'website' | 'article' }
+const { title, heading, description, type } = Astro.props;
+---
+<Base title={title} description={description} type={type}>
+  <header class="hero inner">
+    <Image class="photo" src={photo} alt="" widths={[800, 1400, 1920]} sizes="100vw" quality={72} loading="eager" fetchpriority="high" />
+    <Nav />
+    <div class="intro"><h1>{heading}</h1><slot name="intro" /></div>
+  </header>
+  <main class="page"><slot /></main>
+  <div class="base"><Footer /></div>
+</Base>
