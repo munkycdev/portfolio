@@ -16,7 +16,7 @@ export const featured: Record<'nornis' | 'bibliotaph', Featured> = {
     description:
       'Give it session notes, handwritten pages and maps. It proposes the people, places and storylines it finds, and you decide what becomes canon.',
     links: [
-      { label: 'nornis.app', href: 'https://nornis.app' },
+      { label: 'nornis.munkyc.dev', href: 'https://nornis.munkyc.dev' },
       { label: 'Source', href: 'https://github.com/munkycdev/nornis' },
     ],
   },
