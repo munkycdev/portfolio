@@ -1,0 +1,14 @@
+---
+import { formatDate, type Entry } from '../lib/content';
+
+interface Props { entries: Entry[]; dates?: boolean }
+const { entries, dates = false } = Astro.props;
+---
+<ul class="card">
+  {entries.map(({ id, data }) => (
+    <li>
+      <a href={`/${id}/`}>{data.title}</a>
+      {data.draft ? <span class="draft">Draft</span> : dates && data.date && <time datetime={data.date.toISOString().slice(0, 10)}>{formatDate(data.date)}</time>}
+    </li>
+  ))}
+</ul>

@@ -1,21 +1,22 @@
 ---
 import { render } from 'astro:content';
 import Page from '../layouts/Page.astro';
-import { formatDate, getArticles } from '../lib/articles';
+import { formatDate, getEntries } from '../lib/content';
 
 export async function getStaticPaths() {
-  return (await getArticles()).map((article) => ({ params: { slug: article.id }, props: { article } }));
+  return (await getEntries()).map((entry) => ({ params: { slug: entry.id }, props: { entry } }));
 }
 
-const { article } = Astro.props;
-const { title, description = '', date, draft } = article.data;
-const { Content } = await render(article);
+const { entry } = Astro.props;
+const { title, description = '', date, draft } = entry.data;
+const { Content } = await render(entry);
+const isTool = entry.collection === 'tools';
 ---
 <Page title={`${title} · MunkyC`} heading={title} description={description} type="article">
   <p slot="intro" class="byline">
     {draft && <span class="draft">Draft</span>}
-    {date && <time datetime={date.toISOString().slice(0, 10)}>{formatDate(date)}</time>}
+    {isTool ? description : date && <time datetime={date.toISOString().slice(0, 10)}>{formatDate(date)}</time>}
   </p>
   <article class="card prose"><Content /></article>
-  <p class="links"><a href="/blog/">All writing</a></p>
+  <p class="links"><a href={isTool ? '/tools/' : '/blog/'}>{isTool ? 'All tools' : 'All writing'}</a></p>
 </Page>

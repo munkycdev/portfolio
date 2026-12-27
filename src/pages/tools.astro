@@ -1,0 +1,9 @@
+---
+import Page from '../layouts/Page.astro';
+import EntryList from '../components/EntryList.astro';
+import { getTools } from '../lib/content';
+---
+<Page title="Tools · MunkyC" heading="Tools for engineering leaders" description="Checklists, frameworks and a competency map for engineering leaders.">
+  <p slot="intro">Checklists and frameworks for leading engineering teams. Take what’s useful.</p>
+  <EntryList entries={await getTools()} />
+</Page>

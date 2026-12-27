@@ -1,9 +1,9 @@
 ---
 import Page from '../layouts/Page.astro';
-import WritingList from '../components/WritingList.astro';
-import { getWriting } from '../lib/articles';
+import EntryList from '../components/EntryList.astro';
+import { getArticles } from '../lib/content';
 ---
 <Page title="Writing · MunkyC" heading="Writing" description="Dave’s articles about leading engineering teams.">
   <p slot="intro">Now and then I write about leading engineering teams: trust, clarity, and getting out of the way of good people.</p>
-  <WritingList items={await getWriting()} />
+  <EntryList entries={await getArticles()} dates />
 </Page>
