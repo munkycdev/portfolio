@@ -39,32 +39,25 @@ h1 { font-size: clamp(36px, 4.4vw, 58px); font-weight: 300; line-height: 1.12; l
 /* Cards */
 main { padding: 0 var(--side) clamp(72px, 8vw, 120px); }
 .card { overflow: hidden; border-radius: 12px; background: var(--surface); box-shadow: var(--shadow); }
-.featured { position: relative; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; margin-top: -130px; }
-.featured .card { display: flex; flex-direction: column; }
-.picture { position: relative; overflow: hidden; aspect-ratio: 16 / 9; background: #e9e9e4; }
+.projects { position: relative; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 20px; margin-top: -130px; }
+.project { display: flex; flex-direction: column; } .project .links { column-gap: 16px; font-size: 15px; }
+.picture { position: relative; overflow: hidden; aspect-ratio: 16 / 10; background: #e9e9e4; }
 .picture img { width: 100%; height: 100%; object-fit: cover; }
-.zoom img { width: 215%; max-width: none; height: auto; transform: translate(-16%, -34%); }
-.words { display: flex; flex: 1; flex-direction: column; padding: 28px 28px 18px; }
-.words h2 { font-size: 30px; font-weight: 400; line-height: 1.15; letter-spacing: -.02em; }
-.words p:not(.tag, .links), .progress p, time { color: var(--muted); }
+.nornis img { object-position: 88% 50%; } .miseva img { object-position: 78% 60%; }
+.bibliotaph img { width: 215%; max-width: none; height: auto; transform: translate(-16%, -34%); }
+.emblem { isolation: isolate; display: grid; place-items: center; background: linear-gradient(150deg, #1b1d1c, #2a2d2c); }
+.words { display: flex; flex: 1; flex-direction: column; padding: 24px 24px 14px; }
+.words h2 { font-size: 26px; font-weight: 400; line-height: 1.15; letter-spacing: -.02em; }
+.words p:not(.tag, .links), time { color: var(--muted); }
 .tag { margin: 8px 0 12px; font-weight: 600; line-height: 1.4; }
 .links { display: flex; flex-wrap: wrap; gap: 0 24px; margin-top: auto; padding-top: 12px; }
 .links a { display: inline-flex; align-items: center; min-height: 44px; color: var(--action); font-weight: 550; }
 .links a:hover, li a:hover { text-decoration-thickness: 2px; }
 .title { margin: clamp(60px, 7vw, 96px) 0 24px; font-size: clamp(27px, 2.6vw, 34px); font-weight: 350; line-height: 1.2; letter-spacing: -.02em; }
-.progress { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); gap: 20px; }
-.aster { position: relative; isolation: isolate; display: flex; flex-direction: column; min-height: 340px; padding: 32px; background: linear-gradient(150deg, #1b1d1c, #2a2d2c); color: #f3f4f1; }
-.progress .aster p { max-width: 30em; margin-top: 12px; color: #cdd1cd; }
-.aster h3 { margin-top: auto; padding-top: 32px; font-size: 30px; font-weight: 350; letter-spacing: -.02em; line-height: 1.15; }
-/* Aster and Miséva sit side by side, with the smaller projects in one card below. */
-.miseva { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); } .miseva .picture { aspect-ratio: auto; min-height: 220px; } .miseva .picture img { position: absolute; inset: 0; }
-.miseva > div:last-child { align-self: end; padding: 32px; } .miseva h3 { font-size: 30px; font-weight: 350; letter-spacing: -.02em; line-height: 1.15; } .miseva p { margin-top: 12px; }
-.star { width: 64px; fill: #f3f4f1; } .star circle { fill: var(--gold); }
+.star { width: 84px; fill: #f3f4f1; } .star circle { fill: var(--gold); }
 .contours { position: absolute; z-index: -1; inset: 0; width: 100%; height: 100%; fill: none; stroke: #f3f4f1; stroke-width: 1; opacity: .1; }
-.grid { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); padding: 12px 32px; }
-.grid article { display: flex; gap: 18px; padding: 26px 32px 18px 0; } .grid article:nth-child(even) { padding: 26px 0 18px 32px; border-left: 1px solid var(--rule); } .grid article:nth-child(n + 3) { border-top: 1px solid var(--rule); }
-.grid h3 { margin-bottom: 6px; font-size: 20px; font-weight: 600; line-height: 1.3; letter-spacing: -.01em; } .grid .links { padding-top: 4px; }
-.icon { flex: none; width: 28px; height: 28px; fill: none; stroke: var(--muted); stroke-width: 1.3; stroke-linecap: round; stroke-linejoin: round; }
+.icon { width: 60px; height: 60px; fill: none; stroke: #f3f4f1; stroke-width: .8; stroke-linecap: round; stroke-linejoin: round; }
+.unseen { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 
 /* Writing and tools */
 .reading { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 20px; }
@@ -100,13 +93,13 @@ li a { padding: 15px 0; font-weight: 500; text-decoration-color: transparent; } 
 .munkyc-bar img { width: 34px; height: 34px; border-radius: 50%; box-shadow: 0 0 0 1px #fdf8ec80; }
 .munkyc-bar b { font-size: 16px; font-weight: 300; letter-spacing: .2em; }
 
+@media (max-width: 1100px) { .projects { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (max-width: 900px) {
   .hero { min-height: 800px; } .photo { object-position: 66% 50%; } .hero::before { background: linear-gradient(#151716b3, #15171699 60%, #151716 97%); }
-  .featured, .progress, .reading, .about { grid-template-columns: minmax(0, 1fr); }
+  .reading, .about { grid-template-columns: minmax(0, 1fr); }
 }
 @media (max-width: 600px) {
-  .miseva { grid-template-columns: minmax(0, 1fr); } .miseva > div:last-child { padding: 24px; }
   nav { gap: 0 20px; } nav .mark { width: 100%; }
-  .grid { grid-template-columns: minmax(0, 1fr); padding: 8px 24px; } .grid article, .grid article:nth-child(even) { padding: 24px 0 14px; border-left: 0; } .grid article + article { border-top: 1px solid var(--rule); }
+  .projects { grid-template-columns: minmax(0, 1fr); } .emblem { aspect-ratio: 16 / 6; }
 }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
