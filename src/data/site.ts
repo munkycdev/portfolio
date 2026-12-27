@@ -1,7 +1,5 @@
 // The projects on the home page, in the order they appear.
 
-export type Icon = 'aster' | 'photo' | 'pages' | 'die' | 'aperture';
-
 export interface Project {
   name: string;
   tagline: string;
@@ -10,8 +8,8 @@ export interface Project {
   app?: string;
   /** The code. Leave it out while the repository is private. */
   source?: string;
-  /** A picture from src/assets, or an icon for projects without one. */
-  art: { image: 'nornis.jpg' | 'bibliotaph.png' | 'miseva.webp'; alt: string } | { icon: Icon };
+  /** A picture from src/assets, about 16 by 10. */
+  art: { image: string; alt: string };
 }
 
 export const projects: Project[] = [
@@ -38,7 +36,7 @@ export const projects: Project[] = [
     tagline: 'A private dashboard for the car you own',
     description: 'It gathers what a connected car reports, shows what it means, and only ever reads.',
     app: 'https://aster.munkyc.dev',
-    art: { icon: 'aster' },
+    art: { image: 'aster.webp', alt: 'Aster’s sample dashboard: a white car above cards for its security and health' },
   },
   {
     name: 'Miséva',
@@ -53,27 +51,27 @@ export const projects: Project[] = [
     tagline: 'For photo collections bigger than your Mac',
     description: 'A Mac photo catalog. Its first rule: never delete a photo.',
     source: 'https://github.com/munkycdev/folium',
-    art: { icon: 'photo' },
+    art: { image: 'folium.webp', alt: 'A wall of landscape pictures, hills at different times of day' },
   },
   {
     name: 'Velum',
     tagline: 'A calm place to think',
     description: 'Conversations and journals become a wiki that shows its evidence.',
     source: 'https://github.com/munkycdev/velum',
-    art: { icon: 'pages' },
+    art: { image: 'velum.webp', alt: 'A page in Velum’s wiki about a kitchen garden, with links to the journal entries behind each claim' },
   },
   {
     name: 'Athenor',
     tagline: 'For people who make dice',
     description: 'Software that dice makers can run under their own brand.',
     app: 'https://athenor.munkyc.dev',
-    art: { icon: 'die' },
+    art: { image: 'athenor.webp', alt: 'A dark blue twenty-sided die with cream numbers, flecked like a night sky' },
   },
   {
     name: 'Apture',
     tagline: 'Coursework help for students with ADHD',
     description: 'Helps them stay on top of their work where the Canvas learning system falls short.',
     source: 'https://github.com/munkycdev/apture',
-    art: { icon: 'aperture' },
+    art: { image: 'apture.webp', alt: 'Apture’s logo, a camera shutter made of six green leaves' },
   },
 ];
