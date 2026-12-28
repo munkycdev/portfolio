@@ -1,9 +1,9 @@
-import { getCollection, type CollectionEntry } from 'astro:content';
+import { getCollection, getEntry, type CollectionEntry } from 'astro:content';
 
 export type Entry = CollectionEntry<'articles'> | CollectionEntry<'tools'>;
 
 // Addresses that belong to other pages. An article or tool can't take one.
-const reserved = ['404', 'about', 'assets', 'blog', 'tools'];
+const reserved = ['404', 'about', 'admin', 'assets', 'blog', 'tools'];
 
 // Drafts are included only by `npm run dev`.
 const visible = ({ data }: Entry) => import.meta.env.DEV || !data.draft;
@@ -17,6 +17,13 @@ export async function getArticles() {
 /** Tools the site may show, by title. */
 export async function getTools() {
   return (await getCollection('tools', visible)).sort((a, b) => a.data.title.localeCompare(b.data.title));
+}
+
+/** The words of a page that has a file of its own in src/content/pages. */
+export async function getPage<C extends 'home' | 'about' | 'projects'>(name: C) {
+  const page = await getEntry(name, name);
+  if (!page) throw new Error(`src/content/pages has no ${name} file.`);
+  return page;
 }
 
 /** Everything that gets a page of its own at /file-name/. */

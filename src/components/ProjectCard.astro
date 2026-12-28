@@ -1,19 +1,23 @@
 ---
 import type { ImageMetadata } from 'astro';
 import { Image } from 'astro:assets';
-import type { Project } from '../data/site';
+import type { Project } from '../content.config';
 
 interface Props { project: Project }
-const { name, tagline, description, app, source, art } = Astro.props.project;
-const pictures = import.meta.glob<{ default: ImageMetadata }>('../assets/*.{jpg,png,webp}', { eager: true });
+const { name, tagline, description, app, source, picture, pictureAlt } = Astro.props.project;
+const pictures = import.meta.glob<{ default: ImageMetadata }>('/src/assets/*.{jpg,jpeg,png,webp,avif}', { eager: true });
+const image = pictures[picture]?.default;
+if (!image) throw new Error(`${name}: there is no picture at ${picture}.`);
+// Some pictures are cropped by name in global.css.
+const pictureName = picture.split('/').pop()!.split('.')[0];
 const links = [
   app && { href: app, label: new URL(app).hostname },
   source && { href: source, label: 'Source', of: name },
 ].filter((l) => !!l);
 ---
 <article class="card project">
-  <div class:list={['picture', art.image.split('.')[0]]}>
-    <Image src={pictures[`../assets/${art.image}`].default} alt={art.alt} widths={[480, 800, 1200]} sizes="(max-width: 600px) 92vw, (max-width: 1100px) 46vw, 600px" quality={80} loading="eager" />
+  <div class:list={['picture', pictureName]}>
+    <Image src={image} alt={pictureAlt} widths={[480, 800, 1200]} sizes="(max-width: 600px) 92vw, (max-width: 1100px) 46vw, 600px" quality={80} loading="eager" />
   </div>
   <div class="words">
     <h2>{name}</h2>
