@@ -1,11 +1,22 @@
 projects:
-  - name: Nornis
-    tagline: A memory for your D&D world
-    description: Give it session notes, handwritten pages and maps. It proposes the people, places and storylines it finds, and you decide what becomes canon.
-    app: https://nornis.munkyc.dev
-    source: https://github.com/munkycdev/nornis
-    picture: /src/assets/nornis.jpg
-    pictureAlt: Painting of a lighthouse on a cliff at sunset
+  - name: Apture
+    tagline: Coursework help for students
+    description: Helps them stay on top of their work where the Canvas learning system falls short. Still in early ideation...
+    source: https://github.com/munkycdev/apture
+    picture: /src/assets/apture.webp
+    pictureAlt: Apture’s logo, a camera shutter made of six green leaves
+  - name: Aster
+    tagline: A private dashboard for the car you own
+    description: It gathers what a connected car reports, shows what it means, and only ever reads.
+    app: https://aster.munkyc.dev
+    picture: /src/assets/aster.webp
+    pictureAlt: 'Aster’s sample dashboard: a white car above cards for its security and health'
+  - name: Athenor
+    tagline: For people who make dice
+    description: Software that dice makers can run under their own brand.
+    app: https://athenor.munkyc.dev
+    picture: /src/assets/athenor.webp
+    pictureAlt: A dark blue twenty-sided die with cream numbers, flecked like a night sky
   - name: Bibliotaph
     tagline: The right page in the RPG library you already own
     description: A free app that catalogues your PDFs, maps and handouts where they are, then searches every page of every book.
@@ -13,39 +24,28 @@ projects:
     source: https://github.com/munkycdev/bibliotaph
     picture: /src/assets/bibliotaph.png
     pictureAlt: Bibliotaph’s library, a grid of illustrated book covers
-  - name: Aster
-    tagline: A private dashboard for the car you own
-    description: It gathers what a connected car reports, shows what it means, and only ever reads.
-    app: https://aster.munkyc.dev
-    picture: /src/assets/aster.webp
-    pictureAlt: "Aster’s sample dashboard: a white car above cards for its security and health"
+  - name: Folium
+    tagline: For photo collections bigger than your local machine
+    description: A Mac photo catalog and editing suite. All credit to greycard for the editing functionality.
+    source: https://github.com/munkycdev/folium
+    picture: /src/assets/folium.webp
+    pictureAlt: A wall of landscape pictures, hills at different times of day
   - name: Miséva
     tagline: Good company in the kitchen
     description: Keep the recipes you love, bring a whole meal together, and get a nudge at the right moment so every dish is ready at once.
     app: https://miseva.munkyc.dev
     picture: /src/assets/miseva.webp
     pictureAlt: Pasta being finished with herbs on a sunlit kitchen table
-  - name: Folium
-    tagline: For photo collections bigger than your Mac
-    description: "A Mac photo catalog. Its first rule: never delete a photo."
-    source: https://github.com/munkycdev/folium
-    picture: /src/assets/folium.webp
-    pictureAlt: A wall of landscape pictures, hills at different times of day
+  - name: Nornis
+    tagline: A memory for your D&D world
+    description: Give it session notes, handwritten pages and maps. It proposes the people, places and storylines it finds, and you decide what becomes canon.
+    app: https://nornis.munkyc.dev
+    source: https://github.com/munkycdev/nornis
+    picture: /src/assets/nornis.jpg
+    pictureAlt: Painting of a lighthouse on a cliff at sunset
   - name: Velum
     tagline: A calm place to think
-    description: Conversations and journals become a wiki that shows its evidence.
+    description: Conversations and journals become a wiki that shows its evidence. Still in early ideation...
     source: https://github.com/munkycdev/velum
     picture: /src/assets/velum.webp
     pictureAlt: A page in Velum’s wiki about a kitchen garden, with links to the journal entries behind each claim
-  - name: Athenor
-    tagline: For people who make dice
-    description: Software that dice makers can run under their own brand.
-    app: https://athenor.munkyc.dev
-    picture: /src/assets/athenor.webp
-    pictureAlt: A dark blue twenty-sided die with cream numbers, flecked like a night sky
-  - name: Apture
-    tagline: Coursework help for students with ADHD
-    description: Helps them stay on top of their work where the Canvas learning system falls short.
-    source: https://github.com/munkycdev/apture
-    picture: /src/assets/apture.webp
-    pictureAlt: Apture’s logo, a camera shutter made of six green leaves
