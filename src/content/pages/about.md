@@ -1,7 +1,7 @@
 ---
 heading: About me
-intro: I’m Dave, a software engineering manager at Arc’teryx. I grew up in the UK, just outside Oxford, and live in Seattle, though I’d happily trade it for Vancouver, BC.
-summary: Dave is a software engineering manager at Arc’teryx who grew up near Oxford and lives in Seattle.
+intro: I’m Dave, a software engineering manager at Arc’teryx. I grew up in the UK and live in Seattle, though I’d happily trade it for Vancouver, BC.
+summary: Dave is a software engineering manager in Seattle who builds Nornis, Bibliotaph and other projects, and writes about leading engineering teams.
 ---
 
 ## How I lead
@@ -27,7 +27,7 @@ Everything else works out in the end.
 
 ## Away from work
 
-I love the outdoors, history, reading, D&D, video games, fast cars and motorcycles. I love travelling the world and studying its cultures, and I’ve studied seven languages. English is the only one I still speak.
+I love the outdoors, history, reading, D&D, video games, fast cars and motorcycles. I love travelling the world and studying its cultures, and I’ve studied seven languages but English is the only one which has lasted through the years.
 
 I also like writing software that solves real problems I have. [Here’s what I’ve been making.](/#projects)
 
