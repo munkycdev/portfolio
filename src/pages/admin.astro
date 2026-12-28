@@ -1,0 +1,35 @@
+---
+// The editor, Sveltia CMS. Its files are part of this site, and the GitHub token it's given stays in the browser.
+// This policy keeps it that way: only our own scripts run, and the page can only talk to this site and GitHub.
+const policy = [
+  "default-src 'none'",
+  "script-src 'self'",
+  "worker-src 'self'",
+  "style-src 'self' 'unsafe-inline'",
+  "font-src 'self' data:",
+  "img-src 'self' blob: data: https://avatars.githubusercontent.com",
+  'media-src blob:',
+  'frame-src blob:',
+  "connect-src 'self' blob: data: https://api.github.com https://www.githubstatus.com",
+  "base-uri 'none'",
+  "form-action 'none'",
+].join('; ');
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    {import.meta.env.PROD && <meta http-equiv="Content-Security-Policy" content={policy} />}
+    <meta name="viewport" content="width=device-width" />
+    <meta name="robots" content="noindex" />
+    <meta name="referrer" content="no-referrer" />
+    <title>Editor · MunkyC</title>
+    <link rel="icon" type="image/png" href="/favicon.png?v=2" />
+  </head>
+  <body>
+    <noscript>The editor needs JavaScript.</noscript>
+    <script>
+      import '../admin/editor';
+    </script>
+  </body>
+</html>

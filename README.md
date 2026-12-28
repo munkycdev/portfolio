@@ -12,7 +12,30 @@ npm run dev      # live preview at http://localhost:4321
 npm run build    # writes the finished site to .\dist
 ```
 
-## Writing an article
+## Editing in the browser
+
+The editor is at [munkyc.dev/admin](https://munkyc.dev/admin/). It's [Sveltia CMS](https://sveltiacms.app), and it can change articles, tools, the About page, the home page's words and the projects.
+
+**Sign in** with a GitHub token. The editor links to the page that makes one. On that page:
+
+1. Under **Repository access**, choose **Only select repositories**, then `portfolio`.
+2. Keep the two permissions already filled in, **Contents** and **Pull requests**, both read and write. Add no others.
+3. Give it an expiry date.
+
+The token is kept unencrypted in the browser, so don't sign in on a shared computer. If it might have leaked, [delete it on GitHub](https://github.com/settings/personal-access-tokens).
+
+**Change something:** Save opens a pull request, or adds to the one already open for that page. Publish merges it once **Site builds** passes, so keep the tab open until it says it's done. That needs **Allow auto-merge**, under Settings > General > Pull Requests on GitHub. Without it, wait for the check to pass before you press Publish.
+
+An article with **Keep off the site** turned on stays off the site even after you publish it.
+
+**Update the editor** now and then, for its fixes. The version is pinned, so nothing changes until you do:
+
+```powershell
+npm install --save-exact @sveltia/cms@latest
+npm run build
+```
+
+## Writing an article as a file
 
 ```powershell
 npm run new "My article title"
@@ -24,7 +47,7 @@ That creates `src/content/articles/my-article-title.md`. The file name becomes t
 - **Publish:** fill in `description` and `date` (such as `2027-01-15`) and set `draft: false`. The build stops with an explanation if either one is missing.
 - **Unpublish:** set `draft: true` again.
 
-## Saving your work
+## Saving your work from a computer
 
 `main` only changes through a pull request, so start on a branch:
 
@@ -54,8 +77,11 @@ A draft can stay on its branch, or you can merge it to `main`, where it still wo
 
 - `src/content/articles/`: articles, published and draft
 - `src/content/tools/`: tools for engineering leaders, which work the same way
-- `src/data/site.ts`: the projects on the home page
-- `src/pages/index.astro`: the home page itself
+- `src/content/pages/`: the words on the home and About pages, and the projects
+- `src/content.config.ts`: what each of those files must contain
+- `src/admin/config.ts`: what the editor can change
+- `src/pages/admin.astro`: the editor's page, and the limits on what it can load
+- `src/pages/index.astro`: the home page's layout
 - `src/styles/global.css`: colours, type and layout
 - `src/assets/`: photos, screenshots and logo
 

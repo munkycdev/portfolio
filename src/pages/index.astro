@@ -1,5 +1,7 @@
 ---
+// The words are in src/content/pages: home.md and projects.yml.
 import { Image } from 'astro:assets';
+import { render } from 'astro:content';
 import Base from '../layouts/Base.astro';
 import Contours from '../components/Contours.astro';
 import Footer from '../components/Footer.astro';
@@ -7,16 +9,20 @@ import Nav from '../components/Nav.astro';
 import EntryList from '../components/EntryList.astro';
 import ProjectCard from '../components/ProjectCard.astro';
 import heroPhoto from '../assets/hero-road.jpg';
-import { projects } from '../data/site';
-import { getArticles, getTools } from '../lib/content';
+import { getArticles, getPage, getTools } from '../lib/content';
+
+const home = await getPage('home');
+const { greeting, headline, intro, aboutHeading, summary } = home.data;
+const { Content: About } = await render(home);
+const { projects } = (await getPage('projects')).data;
 ---
-<Base title="MunkyC · Dave’s software projects" description="Dave is a software engineering manager in Seattle who builds Nornis, Bibliotaph and other projects, and writes about leading engineering teams.">
+<Base title="MunkyC · Dave’s software projects" description={summary}>
   <header class="hero">
     <Image class="photo" src={heroPhoto} alt="" widths={[800, 1400, 1920]} sizes="(max-width: 900px) 1300px, 100vw" quality={72} loading="eager" fetchpriority="high" />
     <Nav />
     <div class="intro">
-      <h1>Hi, I’m Dave.<br />I make software for things I love.</h1>
-      <p>By day I manage software engineers at Arc’teryx. The rest of the time I’m outside, in a book, at the D&amp;D table, or writing software to fix a problem I actually have.</p>
+      <h1>{greeting}<br />{headline}</h1>
+      <p>{intro}</p>
     </div>
   </header>
 
@@ -41,11 +47,9 @@ import { getArticles, getTools } from '../lib/content';
 
   <section id="about" class="about">
     <Contours />
-    <h2>I like writing software that solves real problems I have.</h2>
+    <h2>{aboutHeading}</h2>
     <div>
-      <p>I’m a software engineering manager at Arc’teryx. I grew up in the UK, just outside Oxford, and live in Seattle, though I’d happily trade it for Vancouver, BC.</p>
-      <p>I love the outdoors, history, reading, D&amp;D, video games, fast cars and motorcycles. I travel to see how other people live, and I’ve studied seven languages. English is the only one that stuck.</p>
-      <p>I also write now and then about leading engineering teams: trust, clarity, and getting out of the way of good people.</p>
+      <About />
       <p><a href="/about/">More about me</a></p>
     </div>
   </section>
