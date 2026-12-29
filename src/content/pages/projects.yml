@@ -16,6 +16,7 @@ projects:
   - name: Folium
     tagline: For photo collections bigger than your local machine
     description: A Mac photo catalog and editing suite. All credit to greycard for the editing functionality.
+    app: https://folium.munkyc.dev
     source: https://github.com/munkycdev/folium
     picture: /src/assets/Catalog-timeline.png
     pictureAlt: A wall of landscape pictures, hills at different times of day
