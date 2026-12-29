@@ -87,7 +87,8 @@ A draft can stay on its branch, or you can merge it to `main`, where it still wo
 
 ## Photo credits
 
-Both photos are from Wikimedia Commons.
+The two `hero-` photos are from Wikimedia Commons.
 
 - `hero-road.jpg`: "Zigzagging mountain road (Unsplash)" by Blair Fraser, CC0
 - `hero-forest.jpg`: Steve Redman, National Park Service, public domain
+- `folium-window.webp`: Folium's own window. The photos in it are from the National Park Service, public domain
