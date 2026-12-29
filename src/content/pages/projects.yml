@@ -18,8 +18,8 @@ projects:
     description: A Mac photo catalog and editing suite. All credit to greycard for the editing functionality.
     app: https://folium.munkyc.dev
     source: https://github.com/munkycdev/folium
-    picture: /src/assets/Catalog-timeline.png
-    pictureAlt: A wall of landscape pictures, hills at different times of day
+    picture: /src/assets/folium-window.webp
+    pictureAlt: Folium’s catalog, a grid of mountains, wildflowers and animals beside a timeline
   - name: Aster
     tagline: A private dashboard for the car you own
     description: It gathers what a connected car reports, shows what it means, and only ever reads.
